@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ivan C. Alcantara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: airy single-column academic page, wide serif question as the opener, quiet sections below. */
+:root{
+  --bg:#f7f8f6; --ink:#142120; --muted:#59696a; --line:#d8dfdc; --accent:#1d6b67; --soft:#e8eeeb;
+  --display:"Newsreader",Georgia,"Times New Roman",serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0f1716;--ink:#e6eeec;--muted:#9bb0ad;--line:#27353a;--accent:#6fc4bc;--soft:#17252a;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0f1716;--ink:#e6eeec;--muted:#9bb0ad;--line:#27353a;--accent:#6fc4bc;--soft:#17252a;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:14px;font-family:var(--display);font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.1;color:var(--ink);text-decoration:none}
+.logo{width:clamp(46px,6.2vw,62px);aspect-ratio:724/704;flex:none;transform:rotate(23.5deg);margin:0 8px 0 4px;background:#044265;-webkit-mask:url(logo.svg) no-repeat center/contain;mask:url(logo.svg) no-repeat center/contain}
+.brand span:not(.logo){text-box:trim-both cap alphabetic;line-height:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo{background:#8cc3e3}}
+:root[data-theme="dark"] .logo{background:#8cc3e3}
+nav{display:flex;gap:22px;flex-wrap:wrap;font-size:.95rem}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--accent)}
+</style>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Ivan C. Alcantara, PhD, home">
+      <span class="logo" role="img" aria-hidden="true"></span>
+      <span>Ivan C. Alcantara, PhD</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#cv">CV</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{padding:72px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,5.2vw,3.9rem);line-height:1.08;letter-spacing:-.01em}
+.hero h1 em{color:var(--accent)}
+.hero p{max-width:60ch;color:var(--muted);margin:24px 0 0;font-size:1.08rem}
+.hero p strong{color:var(--ink);font-weight:500}
+.hero .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:10px 20px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:.95rem;font-weight:500}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.art{display:block;width:100%;max-width:420px;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:50%;justify-self:center;background:var(--soft);box-shadow:0 0 0 10px var(--soft)}
+@media (max-width:820px){.hero{padding-top:40px}.hero-grid{grid-template-columns:1fr}.art{max-width:300px;justify-self:start;margin-left:10px}}
+</style>
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>How did the <em>brain</em> evolve to optimize survival and social behaviors?</h1>
+      <p>I am a neuroscientist and C.V. Starr Postdoctoral Fellow at the <strong>Princeton Neuroscience Institute</strong>. I study how neural circuits underlying social recognition and acoustic communication have evolved across species. I completed my PhD in Neuroscience at Brown University and the National Institutes of Health, where I identified a hypothalamic circuit in mice that governs how mothers balance prioritizing their own needs and the needs of their newborn offspring.</p>
+      <div class="links">
+        <a class="btn" href="#publications">Read my papers</a>
+        <a class="btn" href="#cv">See my CV</a>
+      </div>
+    </div>
+    <img class="art" src="portrait.jpg" alt="Portrait of Ivan C. Alcantara" width="900" height="900">
+  </div>
+</section>
+
+<style>
+section.block{padding:64px 0;border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:200px 1fr;gap:48px}
+.head h2{font-size:2rem;line-height:1.15}
+@media (max-width:820px){.head{grid-template-columns:1fr;gap:20px}}
+.proj{padding:0 0 32px;margin:0 0 32px;border-bottom:1px solid var(--line)}
+.proj:last-child{border:0;margin:0;padding:0}
+.proj .when{font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.proj h3{font-size:1.5rem;margin:6px 0 8px;line-height:1.25}
+.proj p{margin:0;color:var(--muted);max-width:62ch}
+.proj .where{color:var(--ink);font-size:.97rem;margin:0 0 8px}
+</style>
+<section class="block" id="research">
+  <div class="wrap head">
+    <h2>Research</h2>
+    <div>
+      <article class="proj">
+        <div class="when">2025 to present</div>
+        <h3>Neural and hormonal dynamics of courtship</h3>
+        <p class="where">Princeton Neuroscience Institute, Postdoctoral Fellow, with Dr. Annegret Falkner</p>
+        <p>I compare courtship behavior in monogamous and promiscuous rodent species to ask how differences in neural activity and hormone dynamics together shape the way animals pursue a mate.</p>
+      </article>
+      <article class="proj">
+        <div class="when">2020 to 2025</div>
+        <h3>Postpartum modulation of feeding and parenting circuits</h3>
+        <p class="where">National Institute of Diabetes and Digestive and Kidney Diseases, PhD Student, with Dr. Michael Krashes</p>
+        <p>My doctoral work focused on hypothalamic circuits that control feeding and parental care in female mice, and how they change after giving birth.</p>
+      </article>
+      <article class="proj">
+        <div class="when">2019 to 2020</div>
+        <h3>Developing trans-Tango in mice</h3>
+        <p class="where">Brown University, PhD Rotation, with Dr. Gilad Barnea</p>
+        <p>I worked on adapting trans-Tango, a transsynaptic tool for mapping connected neurons, for use in mice.</p>
+      </article>
+      <article class="proj">
+        <div class="when">2018 to 2019</div>
+        <h3>The social environment in the zebrafish brain</h3>
+        <p class="where">Max Planck Institute for Brain Research, Master's Student, with Dr. Erin Schuman</p>
+        <p>I studied how the molecular state of the zebrafish brain encodes the presence of other fish.</p>
+      </article>
+      <article class="proj">
+        <div class="when">2016 to 2017</div>
+        <h3>Calcium channels and synaptic transmission</h3>
+        <p class="where">Goethe University Frankfurt, Fulbright Research Fellow, with Dr. Alexander Gottschalk</p>
+        <p>I investigated the role of a voltage-gated calcium channel subunit in synaptic transmission in <em>C. elegans</em>.</p>
+      </article>
+      <article class="proj">
+        <div class="when">2013 to 2016</div>
+        <h3>Modeling a rare human disease in worms</h3>
+        <p class="where">Brown University, Undergraduate Researcher, with Dr. Anne Hart</p>
+        <p>I used CRISPR/Cas9 genome editing to model a rare neurological disease in <em>C. elegans</em>.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.pubs{list-style:none;margin:0;padding:0;counter-reset:p}
+.pubs li{padding:0 0 22px 44px;position:relative;margin:0 0 22px;border-bottom:1px solid var(--line);counter-increment:p}
+.pubs li::before{content:counter(p);position:absolute;left:0;top:2px;font-family:var(--display);font-size:1.3rem;color:var(--accent)}
+.pubs li:last-child{border:0}
+.pubs .t{font-family:var(--display);font-size:1.25rem;line-height:1.3;display:block;margin-bottom:4px}
+.pubs .a{color:var(--muted);font-size:.93rem;display:block}
+.pubs .a b{color:var(--ink);font-weight:600}
+.pubs .j{font-size:.95rem;display:block;margin-top:6px}
+.scholar{margin:0 0 28px;font-size:.97rem}
+</style>
+<section class="block" id="publications">
+  <div class="wrap head">
+    <h2>Publications</h2>
+    <div>
+    <p class="scholar">See my full list of publications and citations on <a href="https://scholar.google.com/citations?user=3Fmam68AAAAJ&amp;hl=en&amp;oi=ao">Google Scholar</a>.</p>
+    <ol class="pubs">
+      <li>
+        <span class="t">A hypothalamic circuit that modulates feeding and parenting behaviours</span>
+        <span class="a"><b>Alcantara IC</b>, Li C, Gao C, Rodriguez González S, Mickelsen LE, Papas BN, Goldschmidt AI, Cohen IM, Mazzone CM, de Araujo Salgado I, Piñol RA, Xiao C, Karolczak EO, Li JL, Cui G, Reitman ML, Krashes MJ</span>
+        <span class="j"><em>Nature</em> 645, 981–990 (2025) · <a href="https://doi.org/10.1038/s41586-025-09268-5">DOI</a></span>
+      </li>
+      <li>
+        <span class="t">Uncovering the role of Gpr45 in obesity regulation</span>
+        <span class="a">Karolczak EO, Li C, <b>Alcantara IC</b>, Cohen IM, Gao C, Xiao C, Goldschmidt AI, Pinkus CA, Li J, Li MM, Esquejo RM, Fortin J-P, Bence KK, Reitman ML, Krashes MJ</span>
+        <span class="j"><em>Molecular Metabolism</em> 98, 102174 (2025) · <a href="https://doi.org/10.1016/j.molmet.2025.102174">DOI</a></span>
+      </li>
+      <li>
+        <span class="t">RIM and RIM-binding protein localize synaptic CaV2 channels to differentially regulate transmission in neuronal circuits</span>
+        <span class="a">Jánosi B, Liewald JF, Seidenthal M, Yu SC, Umbach S, Redzovic J, Rentsch D, <b>Alcantara IC</b>, Bergs ACF, Schneider MW, Shao J, Gottschalk A</span>
+        <span class="j"><em>Journal of Neuroscience</em> 44(31), e0535222024 (2024) · <a href="https://doi.org/10.1523/JNEUROSCI.0535-22.2024">DOI</a></span>
+      </li>
+      <li>
+        <span class="t">Acts of appetite: neural circuits governing the appetitive, consummatory, and terminating phases of feeding</span>
+        <span class="a"><b>Alcantara IC</b>, Miranda Tapia P, Aponte Y, Krashes MJ</span>
+        <span class="j"><em>Nature Metabolism</em> 4, 836–847 (2022) · <a href="https://doi.org/10.1038/s42255-022-00611-y">DOI</a></span>
+      </li>
+      <li>
+        <span class="t">The neuropeptide Pth2 modulates social behavior and anxiety in zebrafish</span>
+        <span class="a">Anneser L, Gemmer A, Eilers T, <b>Alcantara IC</b>, Loos AY, Ryu S, Schuman EM</span>
+        <span class="j"><em>iScience</em> 25(3), 103868 (2022) · <a href="https://doi.org/10.1016/j.isci.2022.103868">DOI</a></span>
+      </li>
+      <li>
+        <span class="t">The neuropeptide Pth2 dynamically senses others via mechanosensation</span>
+        <span class="a">Anneser L, <b>Alcantara IC</b>, Gemmer A, Mirkes K, Ryu S, Schuman EM</span>
+        <span class="j"><em>Nature</em> 588(7839), 653–657 (2020) · <a href="https://doi.org/10.1038/s41586-020-2988-z">DOI</a></span>
+      </li>
+      <li>
+        <span class="t">In vivo modelling of ATP1A3 G316S-induced ataxia in <em>C. elegans</em> using CRISPR/Cas9-mediated homologous recombination reveals dominant loss of function defects</span>
+        <span class="a">Sorkaç A, <b>Alcantara IC</b>, Hart AC</span>
+        <span class="j"><em>PLoS One</em> 11(12), e0167963 (2016) · <a href="https://doi.org/10.1371/journal.pone.0167963">DOI</a></span>
+      </li>
+    </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px 56px}
+@media (max-width:820px){.cv-grid{grid-template-columns:1fr;gap:36px}}
+.cv-grid h3{font-size:1.35rem;color:var(--accent);margin-bottom:12px}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.97rem;line-height:1.45}
+.rows li:last-child{border:0}
+.rows .d{color:var(--muted);font-size:.88rem;white-space:nowrap;text-align:right}
+.rows small{display:block;color:var(--muted);font-size:.88rem}
+@media (max-width:480px){.rows li{grid-template-columns:1fr}.rows .d{text-align:left;white-space:normal}}
+.full{grid-column:1/-1}
+</style>
+<section class="block" id="cv">
+  <div class="wrap head">
+    <h2>Curriculum vitae</h2>
+    <div class="cv-grid">
+      <div>
+        <h3>Education</h3>
+        <ul class="rows">
+          <li><span>PhD, Neuroscience<small>Brown University &amp; National Institutes of Health. Thesis defended March 28, 2025.</small></span><span class="d">2019 – 2025</span></li>
+          <li><span>MS, Physical Biology of Cells and Cell Interactions<small>Goethe University Frankfurt &amp; Max Planck Institute for Brain Research</small></span><span class="d">2017 – 2019</span></li>
+          <li><span>BS, Neuroscience<small>Brown University</small></span><span class="d">2012 – 2016</span></li>
+          <li><span>Cajal Course on Quantitative Approaches to Behavior<small>Lisbon</small></span><span class="d">May 2022</span></li>
+          <li><span>Neuromatch Academy for Computational Neuroscience<small>Virtual</small></span><span class="d">Jul 2020</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Fellowships &amp; awards</h3>
+        <ul class="rows">
+          <li><span>C.V. Starr Postdoctoral Fellowship, Princeton University</span><span class="d">2025 – present</span></li>
+          <li><span>Poster Prize, Hypothalamus Gordon Research Conference</span><span class="d">Jul 2024</span></li>
+          <li><span>Fellows Award for Research Excellence, NIH (two times)</span><span class="d">2024, 2022</span></li>
+          <li><span>1st Place, Elevator Pitch Competition, Annual NIDDK Scientific Conference</span><span class="d">Apr 2024</span></li>
+          <li><span>1st Place, Elevator Pitch Competition, NIH Graduate Student Symposium</span><span class="d">Feb 2024</span></li>
+          <li><span>Poster Prize, Modulation of Circuits and Behavior Gordon Research Conference</span><span class="d">May 2023</span></li>
+          <li><span>Goethe Goes Global Master's Scholarship, Goethe University Frankfurt</span><span class="d">2017 – 2019</span></li>
+          <li><span>Fulbright Research Fellowship, Frankfurt, Germany</span><span class="d">2016 – 2017</span></li>
+          <li><span>Karen T. Romer Undergraduate Teaching and Research Award, Brown University</span><span class="d">2015</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Invited talks</h3>
+        <ul class="rows">
+          <li><span>Hypothalamus Gordon Research Conference</span><span class="d">Jul 2024</span></li>
+          <li><span>Colloquium at NYU for Networking: Extramural for Invited Neuroscience Students</span><span class="d">Jun 2024</span></li>
+          <li><span>Rising Stars in Neuroscience Symposium, University of Utah</span><span class="d">May 2024</span></li>
+          <li><span>Annual NIDDK Scientific Conference (two times)</span><span class="d">2024, 2022</span></li>
+          <li><span>Mid-Atlantic Diabetes and Obesity Research Symposium</span><span class="d">Sep 2023</span></li>
+          <li><span>Modulation of Circuits and Behavior Gordon Research Seminar</span><span class="d">May 2023</span></li>
+          <li><span>NIH Graduate Student Research Symposium</span><span class="d">Mar 2021</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Service &amp; mentoring</h3>
+        <ul class="rows">
+          <li><span>GradMAP Philippines Mentoring Program</span><span class="d">2022 – 2024</span></li>
+          <li><span>Student Representative<small>Brown University Neuroscience Committee for Diversity, Equity, and Inclusion</small></span><span class="d">2021 – 2023</span></li>
+          <li><span>Academic Mentor for High School Students<small>Health Careers Opportunity Program</small></span><span class="d">2021 – 2023</span></li>
+          <li><span>Brown Refugee Youth Tutoring and Enrichment<small>Brown University</small></span><span class="d">2020 – 2021</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{padding:80px 0 96px;border-top:1px solid var(--line);background:var(--soft)}
+.contact .wrap{max-width:760px}
+.contact h2{font-size:clamp(2rem,4.5vw,3rem);line-height:1.1}
+.contact h2 em{color:var(--accent)}
+.contact p{color:var(--muted);margin:18px 0 0}
+.contact .mail{display:inline-block;margin-top:22px;font-family:var(--display);font-size:1.6rem;overflow-wrap:anywhere}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's <em>talk</em> science.</h2>
+    <p>I am always eager to hear from students, collaborators, and anyone curious about how brains work.</p>
+    <a class="mail" href="mailto:ivan.alcantara@princeton.edu">ivan.alcantara@princeton.edu</a>
+    <p>Princeton Neuroscience Institute, Princeton, NJ, USA</p>
+  </div>
+</section>
+</main>
+
+<style>
+footer{padding:24px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+</style>
+<footer><div class="wrap">© 2026 Ivan C. Alcantara</div></footer>
+
+<script>
+(function(){
+  var c=document.getElementById('art'); if(!c) return;
+  var ctx=c.getContext('2d');
+  function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+  function rnd(seed){var s=seed;return function(){s=(s*16807)%2147483647;return (s-1)/2147483646;};}
+  function draw(){
+    var dpr=window.devicePixelRatio||1, w=c.clientWidth, h=c.clientHeight;
+    c.width=w*dpr; c.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,w,h);
+    var accent=css('--accent'), ink=css('--ink'), r=rnd(42), nodes=[], i, j;
+    for(i=0;i<46;i++){
+      var a=r()*Math.PI*2, d=Math.sqrt(r())*0.44;
+      nodes.push({x:w/2+Math.cos(a)*d*w*1.05, y:h/2+Math.sin(a)*d*h*0.95, s:1.5+r()*3.5});
+    }
+    ctx.lineWidth=1;
+    for(i=0;i<nodes.length;i++){
+      for(j=i+1;j<nodes.length;j++){
+        var dx=nodes[i].x-nodes[j].x, dy=nodes[i].y-nodes[j].y, dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<w*0.22){
+          ctx.globalAlpha=(1-dist/(w*0.22))*0.55;
+          ctx.strokeStyle=accent;
+          ctx.beginPath(); ctx.moveTo(nodes[i].x,nodes[i].y);
+          ctx.quadraticCurveTo((nodes[i].x+nodes[j].x)/2+dy*0.12,(nodes[i].y+nodes[j].y)/2-dx*0.12,nodes[j].x,nodes[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+    ctx.globalAlpha=1;
+    for(i=0;i<nodes.length;i++){
+      ctx.fillStyle=i%5===0?accent:ink;
+      ctx.globalAlpha=i%5===0?1:0.75;
+      ctx.beginPath(); ctx.arc(nodes[i].x,nodes[i].y,nodes[i].s,0,Math.PI*2); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+  draw();
+  window.addEventListener('resize',draw);
+  if(window.matchMedia){
+    var m=window.matchMedia('(prefers-color-scheme: dark)');
+    if(m.addEventListener) m.addEventListener('change',draw);
+  }
+  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+})();
+</script>
+</body>
+</html>
